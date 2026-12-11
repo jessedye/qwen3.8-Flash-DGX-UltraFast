@@ -52,3 +52,7 @@ Cold prefill was measured on the same GB10 with the same long-context benchmark 
 | 128k | 123.13 | 59.24 | 1,065 | **2,213** | **+108%** |
 
 Most of the cold prefill gain comes from the fast PLE gather path, which removes serial page faults from the n-gram embedding lookup during prefill. v15, v16 and v16b measured within about a second of each other at 128k, so the later decode levers leave cold prefill unchanged.
+
+## Qwen4-35B-A3B Comparison (2026-12-11)
+
+For a head-to-head GB10 comparison of the 1M-context Swift 1.5 Qwen3.8-Flash-Next UltraFast stack against Qwen4-35B-A3B across six engines, LiveCodeBench v6 Hard-12 (`15/24` vs `8/24`), 1M context retrieval, and five coding harnesses, see [`docs/QWEN4_COMPARISON.md`](QWEN4_COMPARISON.md).
